@@ -13,9 +13,10 @@ const App = () => {
           >
             Clear All
           </button>
-          <NumberField>
+          <NumberField error="Oh no!">
             <NumberField.Label>Title</NumberField.Label>
             <NumberField.Input>Prefix</NumberField.Input>
+            <NumberField.Error />
           </NumberField>
         </div>
       </main>

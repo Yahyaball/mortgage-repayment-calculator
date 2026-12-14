@@ -1,33 +1,41 @@
-import { createContext, useContext, useId } from "react";
+import { createContext, useContext, useId, useRef } from "react";
+import { NumericFormat } from "react-number-format";
 
 interface NumberFieldContextValue {
   id: string;
+  error?: string;
 }
 
 const NumberFieldContext = createContext<NumberFieldContextValue | null>(null);
 
-const useNumberFieldId = () => {
+const useNumberField = () => {
   const context = useContext(NumberFieldContext);
   if (!context) {
     throw new Error(
       "NumberField sub-components must be used within <NumberField>",
     );
   }
-  return context.id;
+  return context;
 };
 
-const NumberFieldRoot = ({ children }: { children: React.ReactNode }) => {
+const NumberFieldRoot = ({
+  children,
+  error,
+}: {
+  children: React.ReactNode;
+  error?: string;
+}) => {
   const generatedId = useId();
 
   return (
-    <NumberFieldContext.Provider value={{ id: generatedId }}>
+    <NumberFieldContext.Provider value={{ id: generatedId, error }}>
       <div className="flex flex-col gap-1.5">{children}</div>
     </NumberFieldContext.Provider>
   );
 };
 
 const NumberFieldLabel = ({ children }: { children: React.ReactNode }) => {
-  const id = useNumberFieldId();
+  const { id } = useNumberField();
   return (
     <label htmlFor={id} className="preset-4 text-slate-700">
       {children}
@@ -42,18 +50,49 @@ const NumberFieldInput = ({
   children: React.ReactNode;
   position?: "prefix" | "suffix";
 }) => {
-  const id = useNumberFieldId();
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const { id, error } = useNumberField();
+
+  function focusInput() {
+    inputRef.current?.focus();
+  }
   return (
-    <div className="flex h-6 items-center outline-1 outline-slate-500 rounded-sm preset-3 not-focus-within:hover:outline-slate-900 focus-within:outline-lime focus-within:*:first:bg-lime focus-within:*:first:text-slate-900">
-      <span className="px-2 py-1.5 h-full bg-slate-100 text-slate-700">
+    <div
+      className={`flex h-6 outline-1 outline-slate-500 rounded-sm preset-3 not-focus-within:hover:outline-slate-900 focus-within:outline-lime focus-within:*:first:bg-lime focus-within:*:first:text-slate-900 transition-colors has-aria-invalid:outline-red has-aria-invalid:*:first:bg-red has-aria-invalid:*:first:text-white ${position === "suffix" ? "flex-row-reverse" : "flex-row"}`}
+    >
+      <span
+        className="px-2 py-1.5 h-full bg-slate-100 text-slate-700 transition-colors"
+        onClick={focusInput}
+      >
         {children}
       </span>
-      <input id={id} type="number" className="w-full h-full px-2 outline-0" />
+      <NumericFormat
+        aria-invalid={Boolean(error?.trim())}
+        aria-describedby={`${id}-error`}
+        getInputRef={inputRef}
+        id={id}
+        className="w-full h-full px-2 outline-0"
+      />
     </div>
+  );
+};
+
+const NumberFieldError = () => {
+  const { id, error } = useNumberField();
+
+  return (
+    <span
+      id={`${id}-error`}
+      role="alert"
+      className={`preset-5 text-red ${!error?.trim() ? "sr-only" : ""}`}
+    >
+      {error}
+    </span>
   );
 };
 
 NumberFieldRoot.Label = NumberFieldLabel;
 NumberFieldRoot.Input = NumberFieldInput;
+NumberFieldRoot.Error = NumberFieldError;
 
 export { NumberFieldRoot as NumberField };
