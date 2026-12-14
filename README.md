@@ -1,22 +1,35 @@
-# Frontend Mentor - Mortgage repayment calculator
+# Frontend Mentor - Mortgage repayment calculator solution
 
-![Design preview for the Mortgage repayment calculator coding challenge](./preview.jpg)
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-%23EC5990.svg?style=for-the-badge&logo=reacthookform&logoColor=white)
+![Zod](https://img.shields.io/badge/zod-%233068b7.svg?style=for-the-badge&logo=zod&logoColor=white)
+![ESLint](https://img.shields.io/badge/ESLint-%234B3263.svg?style=for-the-badge&logo=eslint&logoColor=white)
+![Frontend Mentor](https://img.shields.io/badge/Frontend_Mentor-%233F54A3.svg?style=for-the-badge&logo=frontendmentor&logoColor=white)
 
-## Welcome! 👋
+This is a solution to the [Mortgage repayment calculator challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/mortgage-repayment-calculator). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-Thanks for checking out this front-end coding challenge.
+## Table of contents
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshots](#screenshots)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+## Overview
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this mortgage repayment calculator and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to: 
+Users should be able to:
 
 - Input mortgage information and see monthly repayment and total repayment amounts after submitting the form
 - See form validation messages if any field is incomplete
@@ -24,87 +37,234 @@ Your users should be able to:
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
 
-### Want some support on the challenge? 
+### Screenshots
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+| Device  | Viewport | Screenshot                                       |
+| ------- | -------- | ------------------------------------------------ |
+| Mobile  | 375px    | ![Mobile screenshot](./screenshots/mobile.png)   |
+| Tablet  | 768px    | ![Tablet screenshot](./screenshots/tablet.png)   |
+| Desktop | 1440px   | ![Desktop screenshot](./screenshots/desktop.png) |
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+- Solution URL: [github.com/Yahyaball/mortgage-repayment-calculator](https://github.com/Yahyaball/mortgage-repayment-calculator)
+- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+## My process
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Built with
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+- Semantic HTML5 markup (`main`, `section`, `fieldset`/`legend`, `label`, `h1`/`h2`/`h3`)
+- CSS custom properties via Tailwind CSS 4 `@theme` (custom slate/lime palette, `--spacing: 0.5rem`)
+- Custom `@utility` presets (`preset-1` … `preset-5`) for the design's typography scale
+- Fluid type and spacing with `clamp()`
+- Flexbox and CSS Grid (stacked card on mobile → two-column card on desktop)
+- Mobile-first workflow with `md:` / `lg:` breakpoints
+- [React 19](https://react.dev/) - UI library
+- [TypeScript](https://www.typescriptlang.org/) - Type safety
+- [Vite 8](https://vite.dev/) - Build tool
+- [React Hook Form](https://react-hook-form.com/) - Form state and validation
+- [Zod](https://zod.dev/) + [@hookform/resolvers](https://github.com/react-hook-form/resolvers) - Schema validation
+- [react-number-format](https://github.com/s-yadav/react-number-format) - Controlled numeric inputs
+- [vite-plugin-svgr](https://github.com/popeindustries/vite-plugin-svgr) - SVGs as React components
+- [ESLint](https://eslint.org/) - Linting (`react-hooks`, `react-refresh`, `typescript-eslint`)
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### What I learned
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+#### 1. `??` binds looser than arithmetic
 
-## Using AI coding assistants
+The first version of the calculator was off by 100×. The rate guard looked harmless:
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+```ts
+// ❌ parsed as: interest ?? (0 / 100)  → 5.25 when interest is defined
+const r = interest ?? 0 / 100;
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+// ✅ parenthesise the fallback, then convert
+const r = (interest ?? 0) / 100;
+```
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+`??` only falls back for `null` / `undefined`, and because it has **lower** precedence than `/`, the division never ran while `interest` was defined. The rate went into the formula as `5.25` instead of `0.0525`, so the interest-only monthly payment became £131,250 instead of £1,312.50. The lesson: don't mix `??` with arithmetic without parentheses, and check the output against one known calculation before trusting the UI.
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+#### 2. One schema, two form types
 
-## Building your project
+The form has one source of truth — `src/lib/formSchema.ts` — and the error message lives next to the rule it describes:
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+```ts
+export const formSchema = z.object({
+  amount: z
+    .number({ error: "This field is required" })
+    .positive("Must be greater than zero"),
+  // …
+  mortgageType: z.enum(OPTIONS, { error: "This field is required" }),
+});
+```
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+`useForm` takes three generics: input values, context, output values:
 
-## Deploying your project
+```tsx
+const { control, handleSubmit } = useForm<FormInput, unknown, FormValues>({
+  resolver: zodResolver(formSchema),
+});
+```
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+`FormInput` is `z.input<typeof formSchema>` (what the fields hold) and `FormValues` is `z.infer<typeof formSchema>` (what `onSubmit` receives). They are identical today because the schema has no `.transform()`, but naming them separately means a future transform only changes the output type. An empty `NumericFormat` produces `undefined`, which is exactly what `z.number()` needs to report "This field is required". One tradeoff I accepted: `.positive()` also rejects `0`, so a 0% interest rate is not allowed.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+#### 3. `react-number-format` is a controlled component in disguise
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+`NumericFormat` renders a wrapper, not the `<input>` itself, and it reports values as strings. The schema wants numbers, so the bridge is `floatValue`:
 
-## Create a custom `README.md`
+```tsx
+<NumericFormat
+  getInputRef={ref} // the real <input>, not the wrapper
+  value={value ?? ""} // never undefined, or the field turns uncontrolled
+  onValueChange={(values) => onChange(values.floatValue)}
+  thousandSeparator={separator ? "," : undefined}
+/>
+```
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+Two details worth keeping:
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+- `value={value ?? ""}` — passing `undefined` lets `NumericFormat` treat itself as uncontrolled, and later resets stop updating the display.
+- `getInputRef` — React Hook Form's `field.ref` must reach the DOM input for focus management to work. A wrapper component that only accepts `ref` for itself swallows it silently.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+The visible unit (`£`, `years`, `%`) is a second `<label htmlFor={id}>`, so it joins the accessible name ("Mortgage Amount £") and clicking it focuses the input for free.
 
-## Submitting your solution
+#### 4. `shouldFocusError` is only as good as your refs
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+```tsx
+useForm<FormInput, unknown, FormValues>({
+  resolver: zodResolver(formSchema),
+  shouldFocusError: true,
+});
+```
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+On a failed submit, RHF focuses the first errored field in mount order — but only if every controlled field handed `field.ref` to its real input. Two contracts make that work here:
 
-## Sharing your solution
+- The compound `NumberField.Input` forwards the ref through `getInputRef` (see above) instead of keeping a private ref.
+- A radio group has **one** focus target. `field.ref` keeps the last value it receives, so passing it to both radios would focus the second one. Only the first `Radio` gets `field.ref`.
 
-There are multiple places you can share your solution:
+#### 5. Implicit labels for the radio row, required state on the group
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+Each radio is labelled by wrapping it in its `<label>`, with no `htmlFor` / `id` pair on top:
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+```tsx
+<label className="cursor-pointer …">
+  <input
+    type="radio"
+    name={name}
+    aria-describedby="radio-error"
+    aria-invalid={invalid || undefined}
+    // …
+  />
+  <span>{children}</span>
+</label>
+```
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+That keeps the whole row clickable and gives the radio one accessible name. The group is required, so the error is conveyed on submit — `aria-invalid` plus a message referenced by `aria-describedby` — not by marking every radio `aria-required="true"`. With per-radio `aria-required`, TalkBack read "not checked" twice; removing it made the announcement read once.
 
-## Got feedback for us?
+The same rule applies to `aria-invalid`: pass `true` or `undefined`, not `false`. An absent attribute is the default "valid", and Tailwind's `has-aria-invalid:` only matches `aria-invalid="true"`.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+#### 6. A live region has to exist before the news arrives
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+The results used to be conditionally rendered with their content already inside, so nothing was announced. `aria-live` only reports **changes inside an element that was already in the DOM**. The fix is a persistent wrapper whose children swap:
 
-**Have fun building!** 🚀
+```tsx
+<section aria-live="polite" aria-label="Results">
+  {submittedData ? <Results … /> : <EmptyState />}
+</section>
+```
+
+A named `<section>` is also a landmark ("Results"), whereas `aria-labelledby` on a generic `<div>` is ignored because a `div` has no role to name.
+
+Related cleanup: the per-field `role="alert"` spans were removed. Once focus moves to the invalid field and the message is listed in `aria-describedby`, an alert announces the same sentence a second time and interrupts. The error is still read — just once.
+
+#### 7. Tailwind 4 can style a parent from a child's state
+
+Tailwind's `has-*` and `not-*` variants compile to `:has()` and `:not()`, so the input wrapper can react to the child input without JavaScript:
+
+```tsx
+<div className="outline-slate-500 focus-within:outline-lime has-aria-invalid:outline-red has-aria-invalid:*:first:bg-red has-aria-invalid:*:first:text-white">
+```
+
+`has-aria-invalid:` becomes `&:has([aria-invalid="true"])`. The red rules come after the focus/hover rules in the cascade, so an invalid field stays red while focused. I verified this by grepping the compiled CSS in `dist/assets/*.css`; a class that looks right in the source can emit zero CSS, and the built file is the judge.
+
+The radio indicator uses the same idea with `has-checked:` on the row plus `checked:` on the `appearance-none` input — and `not-focus-within:hover:outline-slate-900` lets the row keep a hover outline only when the input isn't focused.
+
+#### 8. The design is not the spec for the math
+
+Repayment mortgages use the standard amortization formula:
+
+```ts
+const i = annualRate / 100 / 12;
+const n = years * 12;
+const monthly = (principal * (i * (1 + i) ** n)) / ((1 + i) ** n - 1);
+const total = monthly * n;
+```
+
+For a £300,000 loan over 25 years at 5.25% that gives **£1,797.74** per month and **£539,322.94** over the term, which matches the design.
+
+Interest-only is different: `principal * i` per month is only the interest. "Total you'll repay" should include the principal, otherwise the figure is just the interest bill, so I added it back:
+
+```ts
+monthly = principal * i; // £1,312.50
+total = monthly * n + principal; // £693,750
+```
+
+The design only shows the repayment case, so this was an interpretation call — the UI numbers needed a decision, not just a transcription.
+
+### Continued development
+
+- **Focus-ring contrast** — the lime `#d8db2f` focus ring on white is 1.49:1. WCAG 2.2 non-text contrast expects **3:1** for focus indicators. A slate-900 ring with a lime halo (or a darker outline) is the planned fix; it is tracked separately from the form work.
+- **Scope `aria-describedby` to when an error exists** — the `${id}-error` element is always in the DOM (hidden with `sr-only` when empty). Pointing at it only when there is an error would make the markup smaller.
+- **Compute the result once per render** — `calculateMortgage()` runs at the monthly output and again inside `repayOverTerm()`. Extracting the math into `src/lib/mortgage.ts` and computing both values once at the top of the render would remove the duplicate call and make the formulas unit-testable.
+- **Automated tests** — `vitest` for the repayment/interest-only math (£300k / 25y / 5.25%, empty and non-positive inputs) and `vitest` + React Testing Library for submission and reset; `vitest-axe` so the accessibility fixes don't regress.
+- **Persist inputs** across reloads (`localStorage`) if the calculator should survive a refresh.
+- **Manual screen-reader pass** on mobile TalkBack and desktop VoiceOver/NVDA, plus a keyboard-only submit before sharing the solution.
+- **Screenshots** at 375px, 768px, and 1440px after deploy.
+
+### Useful resources
+
+- [MDN: Operator precedence](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence) - Why `??` and `/` don't associate the way they look.
+- [React Hook Form: `useForm`](https://react-hook-form.com/docs/useform) - `shouldFocusError`, `mode`, and the input/context/output generics.
+- [React Hook Form: `Controller`](https://react-hook-form.com/docs/usecontroller/controller) - How `field.ref`, `field.onChange`, and `fieldState` are wired.
+- [react-number-format: `NumericFormat`](https://s-yadav.github.io/react-number-format/docs/numeric_format) - `getInputRef`, `thousandSeparator`, and `value` handling.
+- [react-number-format: `onValueChange`](https://s-yadav.github.io/react-number-format/docs/props#onvaluechange) - The `floatValue` / `formattedValue` shape.
+- [Zod](https://zod.dev/) - Schema validation and `z.input` vs `z.infer`.
+- [MDN: `aria-invalid`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-invalid) - Why absent is the default "valid" state.
+- [MDN: `aria-live`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-live) - Announcements only fire inside a region that already exists.
+- [WAI-ARIA APG: Radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) - Group semantics and keyboard behavior for radios.
+- [MDN: `:has()`](https://developer.mozilla.org/en-US/docs/Web/CSS/:has) - The selector behind Tailwind's `has-*` variants.
+- [Tailwind CSS 4: Theme variables](https://tailwindcss.com/docs/theme) - `@theme` tokens and why `--spacing` changes every numeric utility.
+- [WCAG 2.2: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) - The 3:1 requirement the focus ring currently misses.
+- [MDN: `Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat) - Formatting the results as GBP currency.
+- [web.dev: Learn Accessibility](https://web.dev/learn/accessibility/introduction) - Structured starting point if you want to go deeper than this project.
+
+### AI Collaboration
+
+**Tool:** [opencode](https://opencode.ai) (DeepSeek V4.1 Flash Free) as a paired mentor.
+
+**How I used it:**
+
+- **Concept explanations** — asking _why_ rather than _how_: why `??` swallowed the division, why the live region stayed silent, why `field.ref` has to reach the real `<input>`, why `aria-invalid={false}` is not the same as leaving the attribute off.
+- **Bug and accessibility audit** before deploy — it caught the operator-precedence bug (the £131,250 result), missing ref forwarding for `shouldFocusError`, the live region that mounted with its content, the per-radio `aria-required` that made TalkBack repeat "not checked", and the `role="alert"` duplication.
+- **Verification** — nothing was accepted on assertion. `npx tsc --noEmit -p tsconfig.app.json`, `npx eslint src`, a grep of the compiled CSS (`has-aria-invalid:` really does emit a rule), a hand calculation of the payments, and a real TalkBack pass decided what stayed.
+
+**What worked:**
+
+- **One issue at a time.** Diagnose → fix → typecheck/lint → next. The checkpoint after each change made the next instruction specific to _my_ code.
+- **Being stopped from copy-pasting.** Writing each fix myself is why I can explain the `getInputRef` / `field.ref` chain now instead of guessing at it.
+- **Testing with the actual assistive tech.** The duplicate TalkBack announcement was only visible in TalkBack — no amount of reading the JSX showed it.
+- **Treating the compiled CSS as evidence.** Several "Tailwind isn't applying this" suspicions were settled by looking at `dist/assets/*.css`.
+
+**What didn't:**
+
+- Asking for full solutions early. The versions where I got a hint and wrote the code are the ones I still understand.
+- Taking a review at face value — a couple of findings had already been fixed, so re-reading the current file before acting became part of the loop.
+- Skipping the manual screen-reader pass "just this once". The announcement bugs were invisible until I actually listened.
+
+**Rule of thumb I'd keep:** treat AI output as a _hypothesis_. `tsc`, `eslint`, a production build, the browser's accessibility pane, and a real screen reader are the judges.
+
+## Author
+
+- Frontend Mentor - [@Yahyaball](https://www.frontendmentor.io/profile/Yahyaball)
+- GitHub - [@Yahyaball](https://github.com/Yahyaball)
