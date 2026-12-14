@@ -1,1 +1,52 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: Plus Jakarta Sans;
+  src: url("assets/fonts/PlusJakartaSans-VariableFont_wght.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Plus Jakarta Sans;
+  src: url("assets/fonts/PlusJakartaSans-Italic-VariableFont_wght.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --color-lime: #d8db2f;
+  --color-slate-900: #133041;
+  --color-slate-700: #4e6e7e;
+  --color-slate-500: #6b94a8;
+  --color-slate-300: #9abed5;
+  --color-slate-100: #e4f4fd;
+  --color-white: #ffffff;
+  --color-red: #d73328;
+  --spacing: 0.5rem;
+  --font-plus-jakarta-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+@utility preset-1 {
+  @apply font-plus-jakarta-sans font-bold text-[3.5rem]/[125%] tracking-[-0.0625rem];
+}
+
+@utility preset-2 {
+  @apply font-plus-jakarta-sans font-bold text-2xl/[125%] tracking-[-0.0625rem];
+}
+
+@utility preset-3 {
+  @apply font-plus-jakarta-sans font-bold text-lg/[125%] tracking-[-0.0625rem];
+}
+
+@utility preset-4 {
+  @apply font-plus-jakarta-sans font-medium leading-[150%];
+}
+
+@utility preset-5 {
+  @apply font-plus-jakarta-sans font-medium text-sm/[150%];
+}
