@@ -14,3 +14,7 @@ export const formSchema = z.object({
     .min(0, "Cannot be less than 0"),
   type: z.enum(OPTIONS, { error: "This field is required" }),
 });
+
+export type FormValues = z.infer<typeof formSchema>;
+
+export type FormInput = z.input<typeof formSchema>;

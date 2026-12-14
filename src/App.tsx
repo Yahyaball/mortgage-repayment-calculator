@@ -1,7 +1,13 @@
+import { useForm } from "react-hook-form";
 import "./App.css";
 import { Button } from "./components/Button";
+import { formSchema, type FormInput, type FormValues } from "./lib/formSchema";
 
 const App = () => {
+const {control} = useForm<FormInput, unknown, FormValues>({
+resolver: zodResolver
+})
+
   return (
     <>
       <main className="flex flex-col gap-3 px-3 py-4 bg-white">
