@@ -64,7 +64,7 @@ const App = () => {
   }
 
   return (
-    <div className="flex flex-col h-dvh md:w-86 md:h-auto lg:flex-row lg:w-126 lg:bg-white lg:rounded-3xl">
+    <div className="flex flex-col h-dvh md:w-86 md:h-auto lg:flex-row lg:w-126 lg:bg-white md:rounded-3xl shadow-[0_32px_64px_0_rgba(19,48,65,0.1)]">
       <main className="flex flex-col gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-white md:rounded-t-3xl lg:flex-1/2 lg:rounded-l-3xl lg:rounded-r-none lg:p-5">
         <div className="gap-1 flex flex-col items-start md:flex-row md:items-center md:justify-between">
           <h1 className="preset-2">Mortgage Calculator</h1>
