@@ -58,9 +58,9 @@ const App = () => {
   }
 
   return (
-    <div className="flex flex-col h-dvh">
-      <main className="flex flex-col gap-3 px-3 py-4 bg-white">
-        <div className="gap-1 flex flex-col items-start">
+    <div className="flex flex-col h-dvh md:w-86 md:h-auto lg:flex-row lg:w-126 lg:bg-white lg:rounded-3xl">
+      <main className="flex flex-col gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-white md:rounded-t-3xl lg:flex-1 lg:rounded-l-3xl lg:rounded-r-none lg:p-5">
+        <div className="gap-1 flex flex-col items-start md:flex-row md:items-center md:justify-between">
           <h1 className="preset-2">Mortgage Calculator</h1>
           <button
             type="button"
@@ -69,104 +69,107 @@ const App = () => {
           >
             Clear All
           </button>
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            noValidate
-            className="flex flex-col gap-3"
-          >
-            <Controller
-              name="amount"
-              control={control}
-              render={({ field, fieldState }) => (
-                <NumberField error={fieldState.error?.message}>
-                  <NumberField.Label>Mortgage Amount</NumberField.Label>
-                  <NumberField.Input
-                    value={field.value}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                  >
-                    £
-                  </NumberField.Input>
-                  <NumberField.Error />
-                </NumberField>
-              )}
-            />
-            <Controller
-              name="term"
-              control={control}
-              render={({ field, fieldState }) => (
-                <NumberField error={fieldState.error?.message}>
-                  <NumberField.Label>Mortgage Term</NumberField.Label>
-                  <NumberField.Input
-                    value={field.value}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                    position="suffix"
-                  >
-                    years
-                  </NumberField.Input>
-                  <NumberField.Error />
-                </NumberField>
-              )}
-            />
-            <Controller
-              name="interest"
-              control={control}
-              render={({ field, fieldState }) => (
-                <NumberField error={fieldState.error?.message}>
-                  <NumberField.Label>Interest Rate</NumberField.Label>
-                  <NumberField.Input
-                    value={field.value}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                    position="suffix"
-                  >
-                    %
-                  </NumberField.Input>
-                  <NumberField.Error />
-                </NumberField>
-              )}
-            />
-            <Controller
-              name="mortgageType"
-              control={control}
-              render={({ field, fieldState }) => (
-                <fieldset className="flex flex-col gap-1.5">
-                  <legend className="pb-1.5 preset-4 text-slate-700">
-                    Mortgage Type
-                  </legend>
-                  <Radio
-                    name={field.name}
-                    value="repayment"
-                    checked={field.value === "repayment"}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                  >
-                    Repayment
-                  </Radio>
-                  <Radio
-                    name={field.name}
-                    value="interest-only"
-                    checked={field.value === "interest-only"}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                  >
-                    Interest Only
-                  </Radio>
-                  <span className="preset-5 text-red">
-                    {fieldState.error?.message}
-                  </span>
-                </fieldset>
-              )}
-            />
-            <Button className="flex gap-1.5 items-center justify-center">
-              <Calculator aria-hidden="true" /> Calculate Repayments
-            </Button>
-          </form>
         </div>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          className="grid grid-cols-1 gap-3 w-full md:grid-cols-2"
+        >
+          <Controller
+            name="amount"
+            control={control}
+            render={({ field, fieldState }) => (
+              <NumberField
+                error={fieldState.error?.message}
+                className="md:col-span-2"
+              >
+                <NumberField.Label>Mortgage Amount</NumberField.Label>
+                <NumberField.Input
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                >
+                  £
+                </NumberField.Input>
+                <NumberField.Error />
+              </NumberField>
+            )}
+          />
+          <Controller
+            name="term"
+            control={control}
+            render={({ field, fieldState }) => (
+              <NumberField error={fieldState.error?.message}>
+                <NumberField.Label>Mortgage Term</NumberField.Label>
+                <NumberField.Input
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  position="suffix"
+                >
+                  years
+                </NumberField.Input>
+                <NumberField.Error />
+              </NumberField>
+            )}
+          />
+          <Controller
+            name="interest"
+            control={control}
+            render={({ field, fieldState }) => (
+              <NumberField error={fieldState.error?.message}>
+                <NumberField.Label>Interest Rate</NumberField.Label>
+                <NumberField.Input
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  position="suffix"
+                >
+                  %
+                </NumberField.Input>
+                <NumberField.Error />
+              </NumberField>
+            )}
+          />
+          <Controller
+            name="mortgageType"
+            control={control}
+            render={({ field, fieldState }) => (
+              <fieldset className="flex flex-col gap-1.5 md:col-span-2">
+                <legend className="pb-1.5 preset-4 text-slate-700">
+                  Mortgage Type
+                </legend>
+                <Radio
+                  name={field.name}
+                  value="repayment"
+                  checked={field.value === "repayment"}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                >
+                  Repayment
+                </Radio>
+                <Radio
+                  name={field.name}
+                  value="interest-only"
+                  checked={field.value === "interest-only"}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                >
+                  Interest Only
+                </Radio>
+                <span className="preset-5 text-red">
+                  {fieldState.error?.message}
+                </span>
+              </fieldset>
+            )}
+          />
+          <Button className="flex gap-1.5 items-center justify-center mt-[clamp(0rem,-0.954rem+4.071vw,1rem)] md:min-w-39.25 lg:w-auto">
+            <Calculator aria-hidden="true" /> Calculate Repayments
+          </Button>
+        </form>
       </main>
       {submittedData ? (
-        <footer className="px-3 py-4 bg-slate-900 gap-3 flex flex-col flex-1 justify-center">
+        <footer className="px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-slate-900 gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] flex flex-col flex-1 justify-center md:rounded-b-3xl lg:flex-1 lg:rounded-r-3xl lg:rounded-bl-[5rem] lg:justify-start lg:p-5">
           <div className="flex flex-col gap-2">
             <h2 className="preset-2 text-white">Your results</h2>
             <p className="preset-4 text-slate-300">
@@ -195,7 +198,7 @@ const App = () => {
           </div>
         </footer>
       ) : (
-        <footer className="px-3 py-4 bg-slate-900 gap-2 flex flex-col text-center items-center flex-1 justify-center">
+        <footer className="px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-slate-900 gap-2 flex flex-col text-center items-center flex-1 justify-center md:rounded-b-3xl lg:flex-1 lg:rounded-r-3xl lg:rounded-bl-[5rem] lg:p-5">
           <Empty aria-hidden="true" />
           <h2 className="preset-2 text-white">Results shown here</h2>
           <p className="preset-4 text-slate-300">

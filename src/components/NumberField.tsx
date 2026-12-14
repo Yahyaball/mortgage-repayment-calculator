@@ -4,6 +4,7 @@ import { NumericFormat } from "react-number-format";
 interface NumberFieldContextValue {
   id: string;
   error?: string;
+  className?: string;
 }
 
 const NumberFieldContext = createContext<NumberFieldContextValue | null>(null);
@@ -21,15 +22,17 @@ const useNumberField = () => {
 const NumberFieldRoot = ({
   children,
   error,
+  className = "",
 }: {
   children: React.ReactNode;
   error?: string;
+  className?: string;
 }) => {
   const generatedId = useId();
 
   return (
     <NumberFieldContext.Provider value={{ id: generatedId, error }}>
-      <div className="flex flex-col gap-1.5">{children}</div>
+      <div className={`flex flex-col gap-1.5 ${className}`}>{children}</div>
     </NumberFieldContext.Provider>
   );
 };
