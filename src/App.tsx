@@ -95,6 +95,7 @@ const App = () => {
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   ref={field.ref}
+                  separator={true}
                 >
                   £
                 </NumberField.Input>
@@ -114,6 +115,7 @@ const App = () => {
                   onBlur={field.onBlur}
                   position="suffix"
                   ref={field.ref}
+                  separator={true}
                 >
                   years
                 </NumberField.Input>

@@ -53,6 +53,7 @@ const NumberFieldInput = ({
   onChange,
   onBlur,
   ref,
+  separator,
 }: {
   children: React.ReactNode;
   position?: "prefix" | "suffix";
@@ -60,6 +61,7 @@ const NumberFieldInput = ({
   onChange: (v: number | undefined) => void;
   onBlur: () => void;
   ref: RefCallBack;
+  separator?: boolean;
 }) => {
   const { id, error } = useNumberField();
   return (
@@ -82,6 +84,7 @@ const NumberFieldInput = ({
         id={id}
         aria-required="true"
         className="min-w-0 flex-1 h-full px-2 outline-0"
+        thousandSeparator={separator ? "," : undefined}
       />
     </div>
   );
