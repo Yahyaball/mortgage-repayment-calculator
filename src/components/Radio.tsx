@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import type { RefCallBack } from "react-hook-form";
 
 interface Props {
@@ -24,15 +24,10 @@ export const Radio = ({
   invalid,
   ref,
 }: Props) => {
-  const radioRef = useRef<HTMLInputElement | null>(null);
-
   return (
     <label className="cursor-pointer h-6 flex items-center gap-2 px-2 rounded-sm outline outline-slate-500 hover:outline-lime focus-within:outline-lime has-checked:bg-lime/15 has-checked:outline-lime transition-colors">
       <input
-        ref={(element: HTMLInputElement | null) => {
-          radioRef.current = element;
-          ref?.(element);
-        }}
+        ref={ref ?? undefined}
         type="radio"
         name={name}
         value={value}

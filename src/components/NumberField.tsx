@@ -1,11 +1,10 @@
-import { createContext, useContext, useId, useRef } from "react";
+import { createContext, useContext, useId } from "react";
 import type { RefCallBack } from "react-hook-form";
 import { NumericFormat } from "react-number-format";
 
 interface NumberFieldContextValue {
   id: string;
   error?: string;
-  className?: string;
 }
 
 const NumberFieldContext = createContext<NumberFieldContextValue | null>(null);
@@ -62,7 +61,6 @@ const NumberFieldInput = ({
   onBlur: () => void;
   ref: RefCallBack;
 }) => {
-  const inputRef = useRef<HTMLInputElement | null>(null);
   const { id, error } = useNumberField();
   return (
     <div
@@ -77,16 +75,13 @@ const NumberFieldInput = ({
       <NumericFormat
         aria-invalid={Boolean(error?.trim()) || undefined}
         aria-describedby={`${id}-error`}
-        getInputRef={(element: HTMLInputElement | null) => {
-          inputRef.current = element;
-          ref(element);
-        }}
+        getInputRef={ref}
         value={value ?? ""}
         onValueChange={(values) => onChange(values.floatValue)}
         onBlur={onBlur}
         id={id}
         aria-required="true"
-        className="w-full h-full px-2 outline-0"
+        className="min-w-0 flex-1 h-full px-2 outline-0"
       />
     </div>
   );

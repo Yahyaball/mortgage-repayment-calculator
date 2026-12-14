@@ -55,12 +55,11 @@ const App = () => {
     const monthlyRepayment = calculateMortgage();
     if (monthlyRepayment === undefined) return;
 
+    const repayment = monthlyRepayment * (submittedData.term * 12);
     if (submittedData.mortgageType === "repayment") {
-      return monthlyRepayment * (submittedData.term * 12);
+      return repayment;
     } else if (submittedData.mortgageType === "interest-only") {
-      return (
-        monthlyRepayment * (submittedData.term * 12) + submittedData.amount
-      );
+      return repayment + submittedData.amount;
     }
   }
 
@@ -192,7 +191,7 @@ const App = () => {
         className="flex-1 lg:flex-1/2"
       >
         {submittedData ? (
-          <div className="px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-slate-900 gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] flex flex-col justify-center md:rounded-b-3xl lg:rounded-r-3xl lg:rounded-bl-[5rem] lg:justify-start lg:p-5">
+          <div className="px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-slate-900 gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] flex flex-col justify-center md:rounded-b-3xl lg:rounded-r-3xl lg:rounded-bl-[5rem] lg:justify-start lg:p-5 h-full">
             <div className="flex flex-col gap-2">
               <h2 className="preset-2 text-white" id="results-heading">
                 Your results
@@ -203,7 +202,7 @@ const App = () => {
                 “calculate repayments” again.
               </p>
             </div>
-            <div className="bg-black/25 rounded-lg flex flex-col gap-[clamp(1rem,0.046rem+4.071vw,2rem)] px-[clamp(1rem,0.046rem+4.071vw,2rem)] py-[clamp(1.5rem,1.023rem+2.036vw,2rem)] text-slate-300 preset-4 shadow-[inset_0_0.25rem_0_0_var(--color-lime)] h-full ">
+            <div className="bg-black/25 rounded-lg flex flex-col gap-[clamp(1rem,0.046rem+4.071vw,2rem)] px-[clamp(1rem,0.046rem+4.071vw,2rem)] py-[clamp(1.5rem,1.023rem+2.036vw,2rem)] text-slate-300 preset-4 shadow-[inset_0_0.25rem_0_0_var(--color-lime)]">
               <div className="flex flex-col gap-1">
                 <h3>Your monthly repayments</h3>
                 <p className="preset-1 text-lime wrap-break-word">
