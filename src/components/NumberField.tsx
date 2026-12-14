@@ -1,4 +1,5 @@
 import { createContext, useContext, useId, useRef } from "react";
+import type { RefCallBack } from "react-hook-form";
 import { NumericFormat } from "react-number-format";
 
 interface NumberFieldContextValue {
@@ -52,37 +53,39 @@ const NumberFieldInput = ({
   value,
   onChange,
   onBlur,
+  ref,
 }: {
   children: React.ReactNode;
   position?: "prefix" | "suffix";
   value?: number;
   onChange: (v: number | undefined) => void;
   onBlur: () => void;
+  ref: RefCallBack;
 }) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const { id, error } = useNumberField();
-
-  function focusInput() {
-    inputRef.current?.focus();
-  }
   return (
     <div
       className={`flex h-6 outline-1 outline-slate-500 rounded-sm preset-3 not-focus-within:hover:outline-slate-900 focus-within:outline-lime focus-within:*:first:bg-lime focus-within:*:first:text-slate-900 transition-colors has-aria-invalid:outline-red has-aria-invalid:*:first:bg-red has-aria-invalid:*:first:text-white ${position === "suffix" ? "flex-row-reverse" : "flex-row"}`}
     >
-      <span
+      <label
         className="px-2 py-1.5 h-full bg-slate-100 text-slate-700 transition-colors"
-        onClick={focusInput}
+        htmlFor={id}
       >
         {children}
-      </span>
+      </label>
       <NumericFormat
-        aria-invalid={Boolean(error?.trim())}
+        aria-invalid={Boolean(error?.trim()) || undefined}
         aria-describedby={`${id}-error`}
-        getInputRef={inputRef}
+        getInputRef={(element: HTMLInputElement | null) => {
+          inputRef.current = element;
+          ref(element);
+        }}
         value={value ?? ""}
         onValueChange={(values) => onChange(values.floatValue)}
         onBlur={onBlur}
         id={id}
+        aria-required="true"
         className="w-full h-full px-2 outline-0"
       />
     </div>
@@ -95,7 +98,6 @@ const NumberFieldError = () => {
   return (
     <span
       id={`${id}-error`}
-      role="alert"
       className={`preset-5 text-red ${!error?.trim() ? "sr-only" : ""}`}
     >
       {error}

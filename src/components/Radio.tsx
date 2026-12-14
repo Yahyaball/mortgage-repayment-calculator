@@ -1,4 +1,5 @@
-import { useId, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import type { RefCallBack } from "react-hook-form";
 
 interface Props {
   name: string;
@@ -7,6 +8,9 @@ interface Props {
   onChange: (value: string) => void;
   onBlur?: () => void;
   children: ReactNode;
+  describe: string;
+  invalid: boolean;
+  ref?: RefCallBack;
 }
 
 export const Radio = ({
@@ -16,24 +20,30 @@ export const Radio = ({
   checked,
   onChange,
   onBlur,
+  describe,
+  invalid,
+  ref,
 }: Props) => {
-  const id = useId();
+  const radioRef = useRef<HTMLInputElement | null>(null);
 
   return (
-    <div className="h-6 flex items-center gap-2 px-2 rounded-sm outline outline-slate-500 hover:outline-lime focus-within:outline-lime has-checked:bg-lime/15 has-checked:outline-lime transition-colors">
+    <label className="cursor-pointer h-6 flex items-center gap-2 px-2 rounded-sm outline outline-slate-500 hover:outline-lime focus-within:outline-lime has-checked:bg-lime/15 has-checked:outline-lime transition-colors">
       <input
+        ref={(element: HTMLInputElement | null) => {
+          radioRef.current = element;
+          ref?.(element);
+        }}
         type="radio"
         name={name}
         value={value}
-        id={id}
         checked={checked}
         onChange={() => onChange(value)}
         onBlur={onBlur}
-        className="cursor-pointer relative size-[1.21875rem] appearance-none rounded-full ring-2 ring-inset ring-slate-700 after:absolute after:size-[10.5px] after:bg-lime/0 after:rounded-full after:top-1/2 after:right-1/2 after:translate-x-1/2 after:-translate-y-1/2 checked:ring-lime checked:after:bg-lime after:transition-colors transition-shadow outline-0"
+        aria-describedby={describe}
+        aria-invalid={invalid || undefined}
+        className="relative size-[1.21875rem] appearance-none rounded-full ring-2 ring-inset ring-slate-700 after:absolute after:size-[10.5px] after:bg-lime/0 after:rounded-full after:top-1/2 after:right-1/2 after:translate-x-1/2 after:-translate-y-1/2 checked:ring-lime checked:after:bg-lime after:transition-colors transition-shadow outline-0"
       />
-      <label htmlFor={id} className="preset-3">
-        {children}
-      </label>
-    </div>
+      <span className="preset-3">{children}</span>
+    </label>
   );
 };

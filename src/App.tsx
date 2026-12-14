@@ -23,6 +23,7 @@ const App = () => {
     FormValues
   >({
     resolver: zodResolver(formSchema),
+    shouldFocusError: true,
   });
 
   const onSubmit: SubmitHandler<FormValues> = (data: FormValues) => {
@@ -65,7 +66,7 @@ const App = () => {
 
   return (
     <div className="flex flex-col h-dvh md:w-86 md:h-auto lg:flex-row lg:w-126 lg:bg-white lg:rounded-3xl">
-      <main className="flex flex-col gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-white md:rounded-t-3xl lg:flex-1 lg:rounded-l-3xl lg:rounded-r-none lg:p-5">
+      <main className="flex flex-col gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-white md:rounded-t-3xl lg:flex-1/2 lg:rounded-l-3xl lg:rounded-r-none lg:p-5">
         <div className="gap-1 flex flex-col items-start md:flex-row md:items-center md:justify-between">
           <h1 className="preset-2">Mortgage Calculator</h1>
           <button
@@ -94,6 +95,7 @@ const App = () => {
                   value={field.value}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
+                  ref={field.ref}
                 >
                   £
                 </NumberField.Input>
@@ -112,6 +114,7 @@ const App = () => {
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   position="suffix"
+                  ref={field.ref}
                 >
                   years
                 </NumberField.Input>
@@ -130,6 +133,7 @@ const App = () => {
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   position="suffix"
+                  ref={field.ref}
                 >
                   %
                 </NumberField.Input>
@@ -151,6 +155,9 @@ const App = () => {
                   checked={field.value === "repayment"}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
+                  describe="radio-error"
+                  invalid={Boolean(fieldState.error)}
+                  ref={field.ref}
                 >
                   Repayment
                 </Radio>
@@ -160,10 +167,15 @@ const App = () => {
                   checked={field.value === "interest-only"}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
+                  describe="radio-error"
+                  invalid={Boolean(fieldState.error)}
                 >
                   Interest Only
                 </Radio>
-                <span className="preset-5 text-red">
+                <span
+                  className={`preset-5 text-red ${fieldState.error ? "" : "sr-only"}`}
+                  id="radio-error"
+                >
                   {fieldState.error?.message}
                 </span>
               </fieldset>
@@ -174,45 +186,52 @@ const App = () => {
           </Button>
         </form>
       </main>
-      {submittedData ? (
-        <footer className="px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-slate-900 gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] flex flex-col flex-1 justify-center md:rounded-b-3xl lg:flex-1 lg:rounded-r-3xl lg:rounded-bl-[5rem] lg:justify-start lg:p-5">
-          <div className="flex flex-col gap-2">
-            <h2 className="preset-2 text-white">Your results</h2>
+      <section
+        aria-live="polite"
+        aria-label="Results"
+        className="flex-1 lg:flex-1/2"
+      >
+        {submittedData ? (
+          <div className="px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-slate-900 gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] flex flex-col justify-center md:rounded-b-3xl lg:rounded-r-3xl lg:rounded-bl-[5rem] lg:justify-start lg:p-5">
+            <div className="flex flex-col gap-2">
+              <h2 className="preset-2 text-white" id="results-heading">
+                Your results
+              </h2>
+              <p className="preset-4 text-slate-300">
+                Your results are shown below based on the information you
+                provided. To adjust the results, edit the form and click
+                “calculate repayments” again.
+              </p>
+            </div>
+            <div className="bg-black/25 rounded-lg flex flex-col gap-[clamp(1rem,0.046rem+4.071vw,2rem)] px-[clamp(1rem,0.046rem+4.071vw,2rem)] py-[clamp(1.5rem,1.023rem+2.036vw,2rem)] text-slate-300 preset-4 shadow-[inset_0_0.25rem_0_0_var(--color-lime)] h-full ">
+              <div className="flex flex-col gap-1">
+                <h3>Your monthly repayments</h3>
+                <p className="preset-1 text-lime wrap-break-word">
+                  {formatCurrency.format(calculateMortgage() ?? 0)}
+                </p>
+              </div>
+              <div className="h-px w-full bg-slate-300/25"></div>
+              <div className="flex flex-col gap-1">
+                <h3>Total you'll repay over the term</h3>
+                <p className="preset-2 text-white wrap-break-word">
+                  {formatCurrency.format(repayOverTerm() ?? 0)}
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-slate-900 gap-2 flex flex-col text-center items-center justify-center md:rounded-b-3xl lg:rounded-r-3xl lg:rounded-bl-[5rem] lg:p-5 h-full ">
+            <Empty aria-hidden="true" />
+            <h2 className="preset-2 text-white" id="heading">
+              Results shown here
+            </h2>
             <p className="preset-4 text-slate-300">
-              Your results are shown below based on the information you
-              provided. To adjust the results, edit the form and click
-              “calculate repayments” again.
+              Complete the form and click “calculate repayments” to see what
+              your monthly repayments would be.
             </p>
           </div>
-          <div
-            aria-live="polite"
-            className="bg-black/25 rounded-lg flex flex-col gap-[clamp(1rem,0.046rem+4.071vw,2rem)] px-[clamp(1rem,0.046rem+4.071vw,2rem)] py-[clamp(1.5rem,1.023rem+2.036vw,2rem)] text-slate-300 preset-4 shadow-[inset_0_0.25rem_0_0_var(--color-lime)]"
-          >
-            <div className="flex flex-col gap-1">
-              <h3>Your monthly repayments</h3>
-              <p className="preset-1 text-lime wrap-break-word">
-                {formatCurrency.format(calculateMortgage() ?? 0)}
-              </p>
-            </div>
-            <div className="h-px w-full bg-slate-300/25"></div>
-            <div className="flex flex-col gap-1">
-              <h3>Total you'll repay over the term</h3>
-              <p className="preset-2 text-white wrap-break-word">
-                {formatCurrency.format(repayOverTerm() ?? 0)}
-              </p>
-            </div>
-          </div>
-        </footer>
-      ) : (
-        <footer className="px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-slate-900 gap-2 flex flex-col text-center items-center flex-1 justify-center md:rounded-b-3xl lg:flex-1 lg:rounded-r-3xl lg:rounded-bl-[5rem] lg:p-5">
-          <Empty aria-hidden="true" />
-          <h2 className="preset-2 text-white">Results shown here</h2>
-          <p className="preset-4 text-slate-300">
-            Complete the form and click “calculate repayments” to see what your
-            monthly repayments would be.
-          </p>
-        </footer>
-      )}
+        )}
+      </section>
     </div>
   );
 };
