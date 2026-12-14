@@ -193,7 +193,7 @@ const App = () => {
         className="flex-1 lg:flex-1/2"
       >
         {submittedData ? (
-          <div className="px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-slate-900 gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] flex flex-col justify-center md:rounded-b-3xl lg:rounded-r-3xl lg:rounded-bl-[5rem] lg:justify-start lg:p-5 h-full">
+          <div className="px-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] py-[clamp(2rem,1.523rem+2.036vw,2.5rem)] bg-slate-900 gap-[clamp(1.5rem,0.546rem+4.071vw,2.5rem)] flex flex-col md:rounded-b-3xl lg:rounded-r-3xl lg:rounded-bl-[5rem] lg:p-5 h-full">
             <div className="flex flex-col gap-2">
               <h2 className="preset-2 text-white" id="results-heading">
                 Your results
