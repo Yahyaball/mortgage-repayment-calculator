@@ -1,6 +1,5 @@
 import "./App.css";
-import { NumberField } from "./components/NumberField";
-
+import { Radio } from "./components/Radio";
 const App = () => {
   return (
     <>
@@ -13,11 +12,9 @@ const App = () => {
           >
             Clear All
           </button>
-          <NumberField error="Oh no!">
-            <NumberField.Label>Title</NumberField.Label>
-            <NumberField.Input>Prefix</NumberField.Input>
-            <NumberField.Error />
-          </NumberField>
+          <Radio name="mah" value="gitu">
+            Gue mah gitu orangnya
+          </Radio>
         </div>
       </main>
     </>
