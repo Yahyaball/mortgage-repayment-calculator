@@ -20,7 +20,7 @@ export const Radio = ({
   const id = useId();
 
   return (
-    <div className="h-6 flex items-center gap-2 px-2 rounded-sm outline outline-slate-500 has-hover:outline-lime focus-within:outline-lime has-checked:bg-lime/15 has-checked:outline-lime transition-colors">
+    <div className="h-6 flex items-center gap-2 px-2 rounded-sm outline outline-slate-500 hover:outline-lime focus-within:outline-lime has-checked:bg-lime/15 has-checked:outline-lime transition-colors">
       <input
         type="radio"
         name={name}

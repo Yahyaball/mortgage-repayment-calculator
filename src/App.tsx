@@ -54,7 +54,13 @@ const App = () => {
     const monthlyRepayment = calculateMortgage();
     if (monthlyRepayment === undefined) return;
 
-    return monthlyRepayment * (submittedData.term * 12);
+    if (submittedData.mortgageType === "repayment") {
+      return monthlyRepayment * (submittedData.term * 12);
+    } else if (submittedData.mortgageType === "interest-only") {
+      return (
+        monthlyRepayment * (submittedData.term * 12) + submittedData.amount
+      );
+    }
   }
 
   return (
