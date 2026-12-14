@@ -46,9 +46,15 @@ const NumberFieldLabel = ({ children }: { children: React.ReactNode }) => {
 const NumberFieldInput = ({
   position = "prefix",
   children,
+  value,
+  onChange,
+  onBlur,
 }: {
   children: React.ReactNode;
   position?: "prefix" | "suffix";
+  value?: number;
+  onChange: (v: number | undefined) => void;
+  onBlur: () => void;
 }) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const { id, error } = useNumberField();
@@ -70,6 +76,9 @@ const NumberFieldInput = ({
         aria-invalid={Boolean(error?.trim())}
         aria-describedby={`${id}-error`}
         getInputRef={inputRef}
+        value={value ?? ""}
+        onValueChange={(values) => onChange(values.floatValue)}
+        onBlur={onBlur}
         id={id}
         className="w-full h-full px-2 outline-0"
       />
