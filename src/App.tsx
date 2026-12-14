@@ -38,7 +38,7 @@ const App = () => {
     if (!submittedData) return;
     const p = submittedData.amount;
     const y = submittedData.term;
-    const r = submittedData.interest ?? 0 / 100;
+    const r = submittedData.interest / 100;
 
     if (submittedData.mortgageType === "repayment") {
       const i = r / 12;
