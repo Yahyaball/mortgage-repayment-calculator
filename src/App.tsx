@@ -180,7 +180,7 @@ const App = () => {
           </div>
           <div
             aria-live="polite"
-            className="bg-black/25 rounded-lg flex flex-col gap-2 px-2 py-3 text-slate-300 preset-4 shadow-[inset_0_0.25rem_0_0_var(--color-lime)]"
+            className="bg-black/25 rounded-lg flex flex-col gap-[clamp(1rem,0.046rem+4.071vw,2rem)] px-[clamp(1rem,0.046rem+4.071vw,2rem)] py-[clamp(1.5rem,1.023rem+2.036vw,2rem)] text-slate-300 preset-4 shadow-[inset_0_0.25rem_0_0_var(--color-lime)]"
           >
             <div className="flex flex-col gap-1">
               <h3>Your monthly repayments</h3>
