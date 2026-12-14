@@ -1,5 +1,6 @@
 import "./App.css";
-import { Radio } from "./components/Radio";
+import { Button } from "./components/Button";
+
 const App = () => {
   return (
     <>
@@ -12,9 +13,7 @@ const App = () => {
           >
             Clear All
           </button>
-          <Radio name="mah" value="gitu">
-            Gue mah gitu orangnya
-          </Radio>
+          <Button>Placeholder</Button>
         </div>
       </main>
     </>
